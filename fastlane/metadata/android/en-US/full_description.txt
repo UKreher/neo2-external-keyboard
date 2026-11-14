@@ -1,5 +1,5 @@
 Supports the Neo2-Layout when using a physical keyboard.
 
-Provides a Neo2 keyboard layout and a Neo2 keyboard input method.
+Provides a Neo2 keyboard layout for physical keyboards with German key arrangement. All six layers and Caps Lock (Shift + Shift) work without an input method of its own, so any on-screen keyboard can stay active. The Mod4 lock works only where the system supports it; Android 16 with MagicOS 10 does not.
 
 https://neo-layout.org/

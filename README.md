@@ -10,3 +10,73 @@ Special thanks to https://github.com/Trundle/ExternalNeo2Keyboard for the initia
 [<img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png"
      alt="Get it on F-Droid"
      height="80">](https://f-droid.org/packages/de.viatorus.neo2externalkeyboard/)
+
+## How it works
+
+The app provides a keyboard layout for physical keyboards (an Android key character map). It needs no input method of its own, so it works together with any on-screen keyboard, Gboard included. Android 7.0 or newer is required.
+
+Select the layout in the system settings under the physical keyboard (the exact menu path depends on the device, e.g. *System → Keyboard → Physical keyboard*).
+
+The layout assumes a German (ISO) keyboard: the keys `^`, `ß`, `´`, `ü`, `+`, `#` and `<` must be present.
+
+## Layers
+
+| Layer | Keys | Contents |
+|---|---|---|
+| 1 | – | lower case letters |
+| 2 | Shift | upper case letters |
+| 3 | Mod3 | special characters |
+| 4 | Mod4 | navigation and number block |
+| 5 | Shift + Mod3 | Greek |
+| 6 | Mod3 + Mod4 | mathematical symbols |
+
+| Neo key | Physical key | Android modifier |
+|---|---|---|
+| Mod3 | Caps Lock, `#` | Fn (`FUNCTION`) |
+| Mod4 | `<`, AltGr | Alt right (`ALT_RIGHT`), see below |
+
+* **Shift + Shift** toggles Caps Lock. While it is on, holding one Shift key gives a lower case letter.
+* **Mod4 + Mod4** or **Shift + Mod3 + Tab** toggles the Mod4 lock (internally Scroll Lock). While it is on, holding one Mod4 key returns to layer 1. Not every system supports it, see the hardware notes.
+* The navigation keys of layer 4 (arrows, Home, End, Page up/down, Backspace, Delete, Insert, Escape, Tab, Enter) are delivered as real keys, so Shift + Mod4 + arrow selects text.
+* Dead keys produce combining accents. Android composes the common ones (e.g. `´` then `e` gives `é`) in apps that use the standard text input.
+
+Not available on Android: Compose (Mod3 + Tab) and Undo/Redo on layer 4.
+
+## Why Mod4 is Alt
+
+Android has two modifiers that can serve as Mod4: Sym and Alt. Sym is unusable: on Android 16 (MagicOS 10) every press of a Sym key opens the input method picker, in every app tried.
+
+Alt combinations are shortcuts for some input methods and apps; Gboard, for instance, opens its settings on Alt + I. The navigation keys of layer 4 are substituted before any input method sees them and lose the Alt state on the way, so Mod4 + `i`-key arrives as a plain arrow key. The characters of layers 4 and 6 keep the Alt state, and an app with Alt shortcuts of its own may claim them.
+
+## Hardware notes
+
+### Honor MagicPad 4 Smart Keyboard (Android 16, MagicOS 10)
+
+Esc and `^` share one key: alone it sends Back, together with Shift, AltGr or Fn it sends `^`, together with Mod3, `<` or Ctrl it sends Back again. The Neo key left of `1` is therefore reached as follows:
+
+| Layer | Keys |
+|---|---|
+| 1 | Fn + Esc/^ |
+| 2 | Shift + Esc/^ |
+| 3 | Fn + Mod3 + Esc/^ |
+| 4 | AltGr + Esc/^ |
+| 5 | not reachable |
+| 6 | not reachable |
+
+Layers 5 and 6 of this key could not be reached: with Mod3 held the key sends Back unless Fn is held too, and with Fn + Shift or Fn + `<` it sends nothing.
+
+The keyboard does not report every key combination. With AltGr and either Mod3 key held it drops the `K` key (Neo `r`), while `<` and Mod3 work with it. For layer 6, `<` is the safer Mod4 key.
+
+The Mod4 lock does nothing: the system never sets the Scroll Lock that Mod4 + Mod4 or Shift + Mod3 + Tab produce (Num Lock fails the same way; only Caps Lock works).
+
+The Caps Lock light does not reliably show Android's Caps Lock state; it can stay dark while Caps Lock is on.
+
+## Development
+
+The key character map in `app/src/main/res/raw/` is generated from the Neo2 definition in xkeyboard-config (`symbols/de`, section `neo_base`):
+
+```
+tools/gen_kcm.py [/usr/share/X11/xkb/symbols/de]
+```
+
+`tools/gen_kcm.py --table` prints the six layers of every key for review.
