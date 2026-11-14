@@ -1,0 +1,6 @@
+* No input method any more: Neo2 is a pure keyboard layout and works with any on-screen keyboard, Gboard included.
+* Mod3 works on both Caps Lock and #, Mod4 on < and AltGr; Caps Lock alone no longer locks.
+* All six layers are generated from the Neo2 definition of xkeyboard-config, which fixes wrong and missing characters.
+* The navigation keys of layer 4 act as real keys, so Shift selects.
+* Shift + Shift toggles Caps Lock.
+* Requires Android 7.0 or newer.
