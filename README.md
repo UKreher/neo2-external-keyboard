@@ -19,6 +19,18 @@ Select the layout in the system settings under the physical keyboard (the exact 
 
 The layout assumes a German (ISO) keyboard: the keys `^`, `ß`, `´`, `ü`, `+`, `#` and `<` must be present.
 
+### One selection per input method language
+
+Current Android versions (here Android 16) remember the physical keyboard layout separately for every language of the active input method, and the settings list one entry per language. Select Neo2 for each of them; an entry without a selection falls back to the default layout of its language, QWERTZ for German.
+
+Some input methods, AnySoftKeyboard for one, switch to languages the system has not enabled. Those languages get no entry, so the physical keyboard stays on QWERTZ. The system page for an input method's languages opens only from inside the input method, and AnySoftKeyboard does not link to it; adb opens it directly:
+
+```
+adb shell am start -a android.settings.INPUT_METHOD_SUBTYPE_SETTINGS --es input_method_id com.menny.android.anysoftkeyboard/.SoftKeyboard
+```
+
+There, switch off *System language*, switch on the languages listed below it, and select Neo2 for each new entry in the physical keyboard settings.
+
 ## Layers
 
 | Layer | Keys | Contents |
