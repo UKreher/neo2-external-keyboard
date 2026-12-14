@@ -21,7 +21,7 @@ The layout assumes a German (ISO) keyboard: the keys `^`, `ß`, `´`, `ü`, `+`,
 
 ### One selection per input method language
 
-Current Android versions (here Android 16) remember the physical keyboard layout separately for every language of the active input method, and the settings list one entry per language. Select Neo2 for each of them; an entry without a selection falls back to the default layout of its language, QWERTZ for German.
+Current Android versions (here Android 16 and 17) remember the physical keyboard layout separately for every language of the active input method, and the settings list one entry per language. Select Neo2 for each of them; an entry without a selection falls back to the default layout of its language, QWERTZ for German.
 
 Some input methods, AnySoftKeyboard for one, switch to languages the system has not enabled. Those languages get no entry, so the physical keyboard stays on QWERTZ. The system page for an input method's languages opens only from inside the input method, and AnySoftKeyboard does not link to it; adb opens it directly:
 
@@ -60,13 +60,13 @@ Not available on Android: Compose (Mod3 + Tab) and Undo/Redo on layer 4.
 
 ## Why Mod4 is Alt
 
-Android has two modifiers that can serve as Mod4: Sym and Alt. Sym is unusable: on Android 16 (MagicOS 10) every press of a Sym key opens the input method picker, in every app tried.
+Android has two modifiers that can serve as Mod4: Sym and Alt. Sym is unusable: on Android 16 and 17 (MagicOS 10 and 11) every press of a Sym key opens the input method picker, in every app tried.
 
 Alt combinations are shortcuts for some input methods and apps; Gboard, for instance, opens its settings on Alt + I. The navigation keys of layer 4 are substituted before any input method sees them and lose the Alt state on the way, so Mod4 + `i`-key arrives as a plain arrow key. The characters of layers 4 and 6 keep the Alt state, and an input method or app with Alt shortcuts of its own may claim them. AnySoftKeyboard, for instance, switches to its next keyboard on Alt + Space, so Mod4 + Space types no `0` unless its setting *Alt + Space switches languages* is off.
 
 ## Hardware notes
 
-### Honor MagicPad 4 Smart Keyboard (Android 16, MagicOS 10)
+### Honor MagicPad 4 Smart Keyboard (Android 17, MagicOS 11)
 
 Esc and `^` share one key: alone it sends Back, together with Shift, AltGr or Fn it sends `^`, together with Mod3, `<` or Ctrl it sends Back again. The Neo key left of `1` is therefore reached as follows:
 
@@ -76,16 +76,16 @@ Esc and `^` share one key: alone it sends Back, together with Shift, AltGr or Fn
 | 2 | Shift + Esc/^ |
 | 3 | Fn + Mod3 + Esc/^ |
 | 4 | AltGr + Esc/^ |
-| 5 | not reachable |
-| 6 | not reachable |
+| 5 | Fn + right Shift + Mod3 + Esc/^ |
+| 6 | Fn + Mod3 + AltGr + Esc/^ |
 
-Layers 5 and 6 of this key could not be reached: with Mod3 held the key sends Back unless Fn is held too, and with Fn + Shift or Fn + `<` it sends nothing.
+With Mod3 held the key sends Back unless Fn is held too. With Fn, the left Shift key and `<` make it send nothing, so layer 5 needs the right Shift key and layer 6 needs AltGr.
 
-The keyboard does not report every key combination. With AltGr and either Mod3 key held it drops the `K` key (Neo `r`), while `<` and Mod3 work with it. For layer 6, `<` is the safer Mod4 key.
+The keyboard does not report every key combination. With AltGr and either Mod3 key held it drops the `K` key (Neo `r`), while `<` and Mod3 work with it. For layer 6, `<` is the safer Mod4 key everywhere except on Esc/^.
 
-The Mod4 lock does nothing: the system never sets the Scroll Lock that Mod4 + Mod4 or Shift + Mod3 + Tab produce (Num Lock fails the same way; only Caps Lock works).
+The Mod4 lock does nothing: the system never sets the Scroll Lock that Mod4 + Mod4 or Shift + Mod3 + Tab produce, only Caps Lock works. On MagicOS 10, Num Lock failed the same way.
 
-The Caps Lock light does not reliably show Android's Caps Lock state; it can stay dark while Caps Lock is on.
+The Caps Lock light lags one key event behind: after Shift + Shift turns Caps Lock on, it lights up only with the next key press.
 
 ## Development
 

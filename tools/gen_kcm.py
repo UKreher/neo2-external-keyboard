@@ -19,20 +19,21 @@ Modifier mapping (physical key -> Android modifier):
     Mod4 + Mod4,
     Shift + Mod3 + Tab    -> Mod4 lock on/off (implemented as Scroll Lock;
                              Num Lock would also switch a numeric keypad).
-                             Android 16 / MagicOS 10 on the Honor MagicPad 4
-                             sets neither a replaced Scroll Lock nor Num Lock,
-                             only Caps Lock, so there the lock does nothing.
+                             The Honor MagicPad 4 (MagicOS 10 and 11) never
+                             sets a replaced Scroll Lock, only Caps Lock, so
+                             there the lock does nothing; on MagicOS 10 a
+                             replaced Num Lock failed the same way.
 
 FUNCTION and ALT_RIGHT are momentary modifiers in Android's input reader, so
 Mod3 and Mod4 work without an input method of their own.  Navigation keys on
 layer 4 and both locks use the KCM "replace" behaviour, which substitutes the
 key code inside the input reader, before any input method sees the event.
 
-Mod4 is Alt right rather than SYM: on Android 16 / MagicOS 10 every SYM key
-press opens the input method picker, in every app tried.  Keys substituted by
-"replace" lose the Alt meta state, so the navigation keys of layer 4 never
-trigger an Alt shortcut; the characters of layers 4 and 6 keep it, and an app
-with Alt shortcuts of its own may claim them.
+Mod4 is Alt right rather than SYM: on Android 16 and 17 (MagicOS 10 and 11)
+every SYM key press opens the input method picker, in every app tried.  Keys
+substituted by "replace" lose the Alt meta state, so the navigation keys of
+layer 4 never trigger an Alt shortcut; the characters of layers 4 and 6 keep
+it, and an input method or app with Alt shortcuts of its own may claim them.
 """
 
 import re
