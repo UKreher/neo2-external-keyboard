@@ -31,6 +31,10 @@ adb shell am start -a android.settings.INPUT_METHOD_SUBTYPE_SETTINGS --es input_
 
 There, switch off *System language*, switch on the languages listed below it, and select Neo2 for each new entry in the physical keyboard settings.
 
+### AnySoftKeyboard's own Neo keyboards
+
+AnySoftKeyboard's German language pack has Neo keyboards of its own: Neo2, Neo2 Simple, AdNW and KOY. While one of them is active, AnySoftKeyboard translates the letter keys and a few others of a hardware keyboard itself, ignoring Mod3, and so bypasses this layout. Version 1.13 can also crash on such a key if it has not shown its on-screen keyboard since it started; it then stays bound without handling input, and every key press waits 2.5 seconds for it until it is stopped. With a hardware keyboard, use one of its QWERTZ keyboards, which leave the keys alone.
+
 ## Layers
 
 | Layer | Keys | Contents |
@@ -58,7 +62,7 @@ Not available on Android: Compose (Mod3 + Tab) and Undo/Redo on layer 4.
 
 Android has two modifiers that can serve as Mod4: Sym and Alt. Sym is unusable: on Android 16 (MagicOS 10) every press of a Sym key opens the input method picker, in every app tried.
 
-Alt combinations are shortcuts for some input methods and apps; Gboard, for instance, opens its settings on Alt + I. The navigation keys of layer 4 are substituted before any input method sees them and lose the Alt state on the way, so Mod4 + `i`-key arrives as a plain arrow key. The characters of layers 4 and 6 keep the Alt state, and an app with Alt shortcuts of its own may claim them.
+Alt combinations are shortcuts for some input methods and apps; Gboard, for instance, opens its settings on Alt + I. The navigation keys of layer 4 are substituted before any input method sees them and lose the Alt state on the way, so Mod4 + `i`-key arrives as a plain arrow key. The characters of layers 4 and 6 keep the Alt state, and an input method or app with Alt shortcuts of its own may claim them. AnySoftKeyboard, for instance, switches to its next keyboard on Alt + Space, so Mod4 + Space types no `0` unless its setting *Alt + Space switches languages* is off.
 
 ## Hardware notes
 
